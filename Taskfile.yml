@@ -1,0 +1,15 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  default:
+    cmds: 
+      - task -l
+  run:
+    desc: runs aplication
+    cmds:
+      - go run main.go input2.png output2.png bot-left
+      # - go run main.go input2.png output2.png top-right
+      # - go run main.go input2.png output2.png centered
+

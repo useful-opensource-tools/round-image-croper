@@ -17,7 +17,6 @@ func cropCircle(src image.Image, mode string) *image.RGBA {
 
 	dst := image.NewRGBA(image.Rect(0, 0, width, height))
 
-	// Center of the image
 	cx := 0
 	cy := 0
 
@@ -45,7 +44,6 @@ func cropCircle(src image.Image, mode string) *image.RGBA {
 		cy = height - middle
 	}
 
-	// Use the smaller dimension as circle diameter
 	radius := width
 	if height < width {
 		radius = height
@@ -60,14 +58,12 @@ func cropCircle(src image.Image, mode string) *image.RGBA {
 			dx := x - cx
 			dy := y - cy
 
-			// Inside circle?
 			if dx*dx+dy*dy <= r2 {
 				dst.Set(x, y, src.At(
 					x+bounds.Min.X,
 					y+bounds.Min.Y,
 				))
 			} else {
-				// Transparent pixel
 				dst.Set(x, y, color.RGBA{
 					R: 0,
 					G: 0,
